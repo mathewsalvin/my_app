@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity | AI Personal Wealth Concierge</title>
+    <meta name="description" content="Antigravity is a premium, secure, and intelligent client-side personal finance assistant powered by NVIDIA AI, featuring dynamic custom themes, visual SVG dashboards, and strategic income goals." />
+    <meta name="color-scheme" content="light dark" />
+    
+    <!-- Prevent Flash of Unstyled Content (FOUC) by loading saved theme instantly -->
+    <script>
+      (function() {
+        const savedTheme = localStorage.getItem('app_theme');
+        if (savedTheme && savedTheme !== 'default') {
+          document.documentElement.classList.add('theme-' + savedTheme);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
