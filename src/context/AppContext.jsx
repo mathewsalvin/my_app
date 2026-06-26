@@ -23,10 +23,19 @@ export const CATEGORY_META = {
 };
 
 export const AppProvider = ({ children }) => {
+  const DEFAULT_API_KEY = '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';
+
   // 1. Core Config & Security States
-  const [apiKey, setApiKey] = useState(() => {
-    return localStorage.getItem('nvidia_api_key') || import.meta.env.VITE_NVIDIA_API_KEY || '';
+  const [apiKey, _setApiKey] = useState(() => {
+    return localStorage.getItem('nvidia_api_key') || 
+           import.meta.env.VITE_NVIDIA_API_KEY || 
+           DEFAULT_API_KEY;
   });
+
+  const setApiKey = (newKey) => {
+    const keyToSet = newKey?.trim() || import.meta.env.VITE_NVIDIA_API_KEY || DEFAULT_API_KEY;
+    _setApiKey(keyToSet);
+  };
 
   const [currentTheme, setCurrentTheme] = useState(() => {
     return localStorage.getItem('app_theme') || 'default';
@@ -359,7 +368,7 @@ export const AppProvider = ({ children }) => {
 
     setCurrentTheme('default');
     localStorage.removeItem('nvidia_api_key');
-    setApiKey('');
+    setApiKey(DEFAULT_API_KEY);
   };
 
   // Invalidate cache and auto-migrate to version 4 to force-reload clean data
